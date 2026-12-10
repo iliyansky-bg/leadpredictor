@@ -46,14 +46,20 @@
 
     const months = Calculator.campaignMonths(inputs.startDate.value, inputs.endDate.value);
     FunnelChart.render($("chart"), Calculator.monthlyBreakdown(totals, months), {
-      month: "Month",
-      months: "Months",
-      prospects: "Prospects",
-      leads: "Leads",
-      customers: "Customers",
-      people: "people",
+      month: I18n.t("month"),
+      months: I18n.t("months"),
+      prospects: I18n.t("prospects"),
+      leads: I18n.t("leads"),
+      customers: I18n.t("customers"),
+      people: I18n.t("people"),
     });
   }
+
+  inputs.language.addEventListener("change", () => {
+    I18n.setLanguage(inputs.language.value);
+    update();
+  });
+  inputs.currency.addEventListener("change", () => I18n.setCurrency(inputs.currency.value));
 
   ["startDate", "endDate", "revenue", "orderValue", "leadRate", "prospectRate"].forEach((key) =>
     inputs[key].addEventListener("input", update)
@@ -65,5 +71,7 @@
     resizeTimer = setTimeout(update, 100);
   });
 
+  I18n.setLanguage(inputs.language.value);
+  I18n.setCurrency(inputs.currency.value);
   update();
 })();
