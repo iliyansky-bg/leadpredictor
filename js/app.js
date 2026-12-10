@@ -1,5 +1,5 @@
 /**
- * LeadPredictor – wires the inputs to the calculator and result cards.
+ * LeadPredictor – wires the inputs to the calculator, cards and chart.
  */
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -43,11 +43,27 @@
     updateCard("prospects", totals.prospects, totals.prospects ? 100 : 0);
     updateCard("leads", totals.leads, Calculator.percent(totals.leads, totals.prospects));
     updateCard("customers", totals.customers, Calculator.percent(totals.customers, totals.prospects));
+
+    const months = Calculator.campaignMonths(inputs.startDate.value, inputs.endDate.value);
+    FunnelChart.render($("chart"), Calculator.monthlyBreakdown(totals, months), {
+      month: "Month",
+      months: "Months",
+      prospects: "Prospects",
+      leads: "Leads",
+      customers: "Customers",
+      people: "people",
+    });
   }
 
   ["startDate", "endDate", "revenue", "orderValue", "leadRate", "prospectRate"].forEach((key) =>
     inputs[key].addEventListener("input", update)
   );
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(update, 100);
+  });
 
   update();
 })();
