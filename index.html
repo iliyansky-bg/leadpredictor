@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor – Sales Funnel Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="logo" href="#" aria-label="LeadPredictor">
+        <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" rx="5"></rect>
+          <path d="M6 7h12l-4.5 5.5V17l-3 1.5v-6z"></path>
+        </svg>
+        <span class="logo-text"><span class="logo-lead">Lead</span><span class="logo-predictor">Predictor</span></span>
+      </a>
+
+      <form class="panel settings" id="settings" autocomplete="off" onsubmit="return false">
+        <label class="field">
+          <span data-i18n="language">Language</span>
+          <select id="language">
+            <option value="en">🇺🇸 English</option>
+            <option value="bg">🇧🇬 Български</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="currency">Currency</span>
+          <select id="currency">
+            <option value="USD">$ US Dollar</option>
+            <option value="EUR">€ Euro</option>
+            <option value="GBP">£ British Pound</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="campaignStart">Campaign Start</span>
+          <input type="date" id="startDate" value="2026-05-08">
+        </label>
+
+        <label class="field">
+          <span data-i18n="campaignEnd">Campaign End</span>
+          <input type="date" id="endDate" value="2026-11-04">
+        </label>
+
+        <label class="field">
+          <span data-i18n="totalRevenue">Total Revenue</span>
+          <span class="money">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="revenue" min="0" step="100" value="10000">
+          </span>
+        </label>
+
+        <label class="field">
+          <span data-i18n="avgOrderValue">Avg. Order Value</span>
+          <span class="money">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="orderValue" min="1" step="10" value="1000">
+          </span>
+        </label>
+      </form>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <section class="panel results">
+        <div class="chart" id="chart" role="img" aria-label="Monthly funnel chart"></div>
+
+        <div class="cards">
+          <article class="card card-prospects">
+            <header>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+              </span>
+              <h2 data-i18n="prospects">Prospects</h2>
+              <span class="card-percent" id="prospectsPercent">100%</span>
+            </header>
+            <p class="card-value" id="prospectsValue">125</p>
+            <div class="progress"><span id="prospectsBar" style="width:100%"></span></div>
+          </article>
+
+          <article class="card card-leads">
+            <header>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0z"/></svg>
+              </span>
+              <h2 data-i18n="leads">Leads</h2>
+              <span class="card-percent" id="leadsPercent">20%</span>
+            </header>
+            <p class="card-value" id="leadsValue">25</p>
+            <div class="progress"><span id="leadsBar" style="width:20%"></span></div>
+          </article>
+
+          <article class="card card-customers">
+            <header>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0zM4 5h3v2a2 2 0 0 1-3-2zm16 0h-3v2a2 2 0 0 0 3-2zM10.5 12.5h3V16h-3zM8 17h8v3H8z"/></svg>
+              </span>
+              <h2 data-i18n="customers">Customers</h2>
+              <span class="card-percent" id="customersPercent">8%</span>
+            </header>
+            <p class="card-value" id="customersValue">10</p>
+            <div class="progress"><span id="customersBar" style="width:8%"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rates">
+        <label class="slider">
+          <span data-i18n="leadResponseRate">Lead Response Rate</span>
+          <input type="range" id="leadRate" min="1" max="100" step="0.5" value="40">
+          <output id="leadRateValue">40.00%</output>
+        </label>
+
+        <label class="slider">
+          <span data-i18n="prospectResponseRate">Prospect Response Rate</span>
+          <input type="range" id="prospectRate" min="1" max="100" step="0.5" value="20">
+          <output id="prospectRateValue">20.00%</output>
+        </label>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
