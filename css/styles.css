@@ -283,18 +283,3 @@ input[type="range"]::-moz-range-thumb {
   .results { grid-template-columns: 1fr; }
   .chart { min-height: 300px; }
 }
-
-/* ---------- Experimental light theme ---------- */
-:root {
-  --bg: #f3f5f8;
-  --bg-deep: #e6e9ef;
-  --panel: #ffffff;
-  --panel-border: #d9dde4;
-  --input-bg: #ffffff;
-  --input-border: #c9ced8;
-  --text: #1f2937;
-}
-body { background: linear-gradient(180deg, #f8fafc, #e6e9ef); }
-.logo-predictor { color: #1f2937; }
-.field input[type="date"] { color-scheme: light; }
-.chart .axis text { fill: #1f2937; }
